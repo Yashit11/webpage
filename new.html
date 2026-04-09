@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git & GitHub Complete Guide - Hinglish</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2a1a4e 100%);
+            background-attachment: fixed;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 0;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(45deg, #00d4ff, #5b73ff, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: #a0a0c0;
+            font-weight: 300;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: linear-gradient(45deg, #00d4ff, #5b73ff);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,212,255,0.3);
+        }
+        
+        section {
+            display: none;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            font-size: 2.2em;
+            color: #fff;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, #00d4ff, #5b73ff);
+            border-radius: 2px;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        h3 {
+            font-size: 1.5em;
+            color: #00d4ff;
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+        
+        .command {
+            background: rgba(0,0,0,0.4);
+            border-left: 4px solid #00d4ff;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .command:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,212,255,0.2);
+        }
+        
+        .cmd {
+            font-family: 'Courier New', monospace;
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            color: #00ff88;
+            border: 1px solid #333;
+            margin-bottom: 10px;
+            overflow-x: auto;
+        }
+        
+        .example {
+            font-family: 'Courier New', monospace;
+            background: rgba(0,212,255,0.1);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 1em;
+            color: #b0e0ff;
+            border-left: 3px solid #00d4ff;
+            margin: 10px 0;
+        }
+        
+        .explain {
+            color: #ccc;
+            font-size: 1.05em;
+            margin-top: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        th {
+            background: linear-gradient(45deg, #1a1a3e, #2a1a4e);
+            color: #00d4ff;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: rgba(0,212,255,0.1);
+        }
+        
+        .citation {
+            font-size: 0.8em;
+            color: #888;
+            vertical-align: super;
+        }
+        
+        .search-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(20px);
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1em;
+        }
+        
+        .search-input::placeholder {
+            color: #a0a0c0;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            h1 { font-size: 2em; }
+            .search-box { width: 90%; right: 5%; }
+            nav { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="search-box">
+        <input type="text" class="search-input" id="searchInput" placeholder="Commands search karo...">
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Git & GitHub Guide</h1>
+            <p class="subtitle">Complete Hinglish tutorial with all commands aur examples. Beginners ke liye perfect!</p>
+        </header>
+        
+        <nav>
+            <a href="#" class="nav-btn active" data-section="intro">Intro</a>
+            <a href="#" class="nav-btn" data-section="git-basics">Git Basics</a>
+            <a href="#" class="nav-btn" data-section="commands">Commands</a>
+            <a href="#" class="nav-btn" data-section="github">GitHub</a>
+            <a href="#" class="nav-btn" data-section="workflow">Workflow</a>
+        </nav>
+        
+        <section id="intro" class="active">
+            <h2>Introduction to Git & GitHub</h2>
+            <p><strong>Bhai, Git kya hai?</strong> Git ek version control system hai jo aapke code ke har change ko track karta hai. Jaise aap photo album me har version save karte ho, waise hi Git aapke code ke har version ko save karta hai.<span class="citation">[web:1]</span></p>
+            <p><strong>GitHub kya hai?</strong> GitHub Git repositories ko online store karne ka platform hai. Yaha team me collaborate kar sakte ho, code share kar sakte ho aur open source projects me contribute kar sakte ho.<span class="citation">[web:8]</span></p>
+            <p>Ye guide me hum Hinglish me sab kuch cover karenge - installation se leke advanced workflows tak!</p>
+        </section>
+        
+        <section id="git-basics">
+            <h2>Git Setup Karo</h2>
+            
+            <h3>1. Git Install Karo</h3>
+            <div class="command">
+                <div class="cmd">git --version</div>
+                <div class="explain">Pehle check karo git installed hai ya nahi. Nahi hai to <a href="https://git-scm.com/downloads" target="_blank">download karo</a>.<span class="citation">[web:2]</span></div>
+            </div>
+            
+            <h3>2. Global Config Set Karo</h3>
+            <div class="command">
+                <div class="cmd">git config --global user.name "Tera Naam"<br>git config --global user.email "tera@email.com"</div>
+                <div class="explain">Ye command se Git ko batao ki tum kaun ho. Har commit me ye info jayegi.<span class="citation">[web:4]</span></div>
+            </div>
+        </section>
+        
+        <section id="commands">
+            <h2>All Important Git Commands</h2>
+            
+            <h3>Basic Commands</h3>
+            <div class="command">
+                <div class="cmd">git init</div>
+                <div class="example">$ git init<br>Initialized empty Git repository in /path/to/project/</div>
+                <div class="explain">Naya local repository banao current folder me.<span class="citation">[web:1][web:4]</span></div>
+            </div>
+            
+            <div class="command">
+                <div class="cmd">git status</div>
+                <div class="example">$ git status<br>On branch main<br>Changes not staged for commit...</div>
+                <div class="explain">Dekho kya files modified hai, staged hai ya untracked hai.<span class="citation">[web:6]</span></div>
+            </div>
+            
+            <div class="command">
+                <div class="cmd">git add filename.txt<br>git add .</div>
+                <div class="example">$ git add index.html<br>$ git add .  # Sab files add kar do</div>
+                <div class="explain">Changes ko staging area me bhejo commit ke liye ready karne ke liye.<span class="citation">[web:4]</span></div>
+            </div>
+            
+            <div class="command">
+                <div class="cmd">git commit -m "Initial commit"</div>
+                <div class="example">$ git commit -m "Project start kiya"<br>[main abc1234] Project start kiya</div>
+                <div class="explain">Staged changes ko permanently save kar do with message.<span class="citation">[web:1]</span></div>
+            </div>
+            
+            <h3>Branching Commands</h3>
+            <div class="command">
+                <div class="cmd">git branch</div>
+                <div class="example">$ git branch<br>* main<br>  feature-login</div>
+                <div class="explain">Sab branches dekho, * wala current branch hai.<span class="citation">[web:4]</span></div>
+            </div>
+            
+            <div class="command">
+                <div class="cmd">git checkout -b new-feature</div>
+                <div class="example">$ git checkout -b login-page<br>Switched to a new branch 'login-page'</div>
+                <div class="explain">Naya branch banao aur uspe switch ho jao.<span class="citation">[web:4]</span></div>
+            </div>
+            
+            <div class="command">
+                <div class="cmd">git merge branch-name</div>
+                <div class="example">$ git merge login-page<br>Merge made by the 'recursive' strategy.</div>
+                <div class="explain">Doosre branch ka code current branch me merge kar do.<span class="citation">[web:1]</span></div>
+            </div>
+            
+            <h3>Remote & GitHub Commands</h3>
+            <div class="command">
+                <div class="cmd">git clone https://github.com/user/repo.git</div>
+                <div class="example">$ git clone https://github.com/abc/myproject.git</div>
+                <div class="explain">Online repo ko local machine pe copy karo.<span class="citation">[web:4]</span></div>
+            </div>
+            
+            <div class="command">
+                <div class="cmd">git remote add origin URL</div>
+                <div class="example">$ git remote add origin https://github.com/user/repo.git</div>
+                <div class="explain">Local repo ko GitHub se connect karo.<span class="citation">[web:6]</span></div>
+            </div>
+            
+            <div class="command">
+                <div class="cmd">git push origin main<br>git pull origin main</div>
+                <div class="example">$ git push origin main  # Upload karo<br>$ git pull origin main  # Download karo</div>
+                <div class="explain">Code ko GitHub pe bhejo ya GitHub se lo.<span class="citation">[web:1]</span></div>
+            </div>
+            
+            <h3>Undo & History</h3>
+            <div class="command">
+                <div class="cmd">git log --oneline</div>
+                <div class="example">$ git log --oneline<br>abc1234 (HEAD -> main) Login added<br>def5678 Initial commit</div>
+                <div class="explain">Sab commits ka short history dekho.<span class="citation">[web:3]</span></div>
+            </div>
+            
+            <div class="command">
+                <div class="cmd">git reset --hard HEAD~1</div>
+                <div class="example">$ git reset --hard HEAD~1</div>
+                <div class="explain">Last commit ko undo kar do, sab changes delete ho jayenge.<span class="citation">[web:9]</span></div>
+            </div>
+            
+            <div class="command">
+                <div class="cmd">git checkout -- filename.txt</div>
+                <div class="example">$ git checkout -- index.html</div>
+                <div class="explain">File ke changes ko discard kar do.<span class="citation">[web:4]</span></div>
+            </div>
+        </section>
+        
+        <section id="github">
+            <h2>GitHub Basics</h2>
+            
+            <h3>1. Account Banaye</h3>
+            <p>GitHub.com pe jao, free account banao. Email verify karo aur username choose karo.<span class="citation">[web:2]</span></p>
+            
+            <h3>2. Pehla Repository</h3>
+            <ol>
+                <li>+ button pe click karo → New repository</li>
+                <li>Name do, public/private choose karo</li>
+                <li>README.md add karo → Create repository<span class="citation">[web:8]</span></li>
+            </ol>
+            
+            <h3>Key Features</h3>
+            <table>
+                <tr><th>Feature</th><th>Kya Hai?</th></tr>
+                <tr><td>Pull Requests</td><td>Code review aur merge ke liye</td></tr>
+                <tr><td>Issues</td><td>Bugs track karne ke liye<span class="citation">[web:12]</span></td></tr>
+                <tr><td>Actions</td><td>Auto testing aur deployment</td></tr>
+                <tr><td>Forks</td><td>Doosre ka project copy karo</td></tr>
+            </table>
+        </section>
+        
+        <section id="workflow">
+            <h2>Complete Workflow</h2>
+            
+            <h3>Daily Git Workflow</h3>
+            <ol>
+                <li><code>git status</code> - Kya change hua check karo</li>
+                <li><code>git add .</code> - Sab changes stage karo</li>
+                <li><code>git commit -m " descriptive message"</code></li>
+                <li><code>git push origin main</code> - GitHub pe bhejo<span class="citation">[web:1]</span></li>
+            </ol>
+            
+            <h3>Team Collaboration</h3>
+            <ol>
+                <li>Naya branch banao: <code>git checkout -b feature-xyz</code></li>
+                <li>Code karo, commit karo</li>
+                <li><code>git push origin feature-xyz</code></li>
+                <li>GitHub pe Pull Request banao</li>
+                <li>Review ke baad merge karo<span class="citation">[web:8]</span></li>
+            </ol>
+            
+            <h3>Pro Tips</h3>
+            <ul>
+                <li>Har commit me meaningful message likho</li>
+                <li>Branch name descriptive rakho: <code>feature-login</code></li>
+                <li><code>git stash</code> use karo temporary changes save karne ke liye<span class="citation">[web:6]</span></li>
+                <li><code>git pull</code> karo pehle push karne se pehle</li>
+            </ul>
+        </section>
+    </div>
+    
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+                document.getElementById(btn.dataset.section).classList.add('active');
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            document.querySelectorAll('.command').forEach(cmd => {
+                const text = cmd.textContent.toLowerCase();
+                cmd.style.display = text.includes(term) ? 'block' : 'none';
+            });
+            
+            // Show commands section if searching
+            if (term) {
+                document.querySelector('#commands').classList.add('active');
+                document.querySelectorAll('section').forEach(s => {
+                    if (s.id !== 'commands') s.classList.remove('active');
+                });
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelector('[data-section="commands"]').classList.add('active');
+            }
+        });
+        
+        // Smooth scroll and animations
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.command').forEach((cmd, index) => {
+                const rect = cmd.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    cmd.style.opacity = '1';
+                    cmd.style.transform = 'translateX(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
